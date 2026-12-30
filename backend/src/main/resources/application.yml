@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: careconnect-backend
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/careconnect?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  jwt:
+    # Override JWT_SECRET in production (minimum 32 characters for HS256)
+    secret: ${JWT_SECRET:CareConnectSuperSecretJwtSigningKey2026ForLocalDevOnly!}
+    expiration-ms: 86400000 # 24 hours
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:3000}
+  razorpay:
+    key-id: ${RAZORPAY_KEY_ID:rzp_test_demo_key_id}
+    key-secret: ${RAZORPAY_KEY_SECRET:rzp_test_demo_secret_key}
+    # When true (or when using demo placeholder keys), orders are simulated locally
+    # while still enforcing genuine HMAC-SHA256 signature verification.
+    test-simulation: ${RAZORPAY_SIMULATION:true}
